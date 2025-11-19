@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Frontend</title>
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background-color: antiquewhite;
+            font-family: Arial, Helvetica, sans-serif   ;
+        }
+
+        button {
+            padding: 20px 40px;
+            background-color: darkslategray;
+            border: 0px;
+            color: white;
+        }
+
+        div.Container {
+            display: grid;
+            grid-template-rows: 1fr;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        div.aloy {
+            display: flex;
+            justify-content: center;
+        }
+
+        #Counter {
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="Container">
+        <div class="aloy">
+            <p id="Counter"></p>
+        </div>
+
+        <div>
+            <button id="Add"></button>
+            <button id="Minus"></button>
+            <button id="Squares"></button>
+            <button id="Sqrt"></button>
+            <button id="Reset"></button>
+        </div>
+    </div>
+
+
+
+    
+    <script>
+        document.getElementById('Add').innerHTML = 'Tambah';
+        document.getElementById('Minus').innerHTML = 'Kurang';
+        document.getElementById('Squares').innerHTML = 'Pangkat';
+        document.getElementById('Sqrt').innerHTML = 'Akar';
+        document.getElementById('Reset').innerHTML = 'Reset';
+
+        const Counter = document.getElementById('Counter').innerHTML = 0;
+
+        const Add = document.getElementById("Add");
+        const Minus = document.getElementById("Minus");
+        const Squares = document.getElementById("Squares");
+        const Sqrt = document.getElementById("Sqrt");
+        const Reset = document.getElementById("Reset");
+        
+        Add.addEventListener("click", function(){ document.getElementById('Counter').innerHTML++; });
+        Minus.addEventListener("click", function(){ document.getElementById('Counter').innerHTML--; });
+        Squares.addEventListener("click", function(){ document.getElementById('Counter').innerHTML= document.getElementById('Counter').innerHTML ** 2 ; });
+        Sqrt.addEventListener("click", function(){ document.getElementById('Counter').innerHTML= Math.sqrt(document.getElementById('Counter').innerHTML) ; });
+        Reset.addEventListener("click", function(){ document.getElementById('Counter').innerHTML = 0; });
+
+
+    </script>
+</body>
+</html>
